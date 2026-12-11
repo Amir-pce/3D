@@ -1,0 +1,250 @@
+/* ─────────────────────────────────────────────────────────────
+   داروخانه هوشمند — pharmacy dispensing system
+   Works offline: no webfont, no CDN dependency for layout.
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  --brand:        #28a745;
+  --brand-dark:   #1e7e34;
+  --ground:       #f4f6f8;
+  --panel:        #ffffff;
+  --ink:          #1f2328;
+  --ink-2:        #6b7280;
+  --rule:         #e5e8eb;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: Vazirmatn, "Segoe UI", Tahoma, system-ui, sans-serif;
+  font-size: 15px;
+}
+
+/* ───────────── loading ───────────── */
+
+#loadingScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--ground);
+}
+
+/* ───────────── login ───────────── */
+
+#loginOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: linear-gradient(140deg, #1e7e34, #28a745 55%, #34c759);
+}
+
+#loginOverlay.d-none { display: none !important; }
+
+.login-card {
+  width: 100%;
+  max-width: 380px;
+  background: var(--panel);
+  border-radius: 14px;
+  padding: 32px 28px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+}
+
+.login-mark {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+}
+
+/* ───────────── shell ───────────── */
+
+.app-topbar {
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+  padding-block: 10px;
+}
+
+.nav-pills .nav-link {
+  color: var(--ink-2);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+
+.nav-pills .nav-link.active {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+/* ───────────── stat cards ───────────── */
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 16px;
+  height: 100%;
+}
+
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  flex: none;
+}
+
+.stat-label { font-size: 12.5px; color: var(--ink-2); }
+.stat-value { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+
+/* ───────────── autocomplete ───────────── */
+
+.suggestions {
+  display: none;
+  position: absolute;
+  z-index: 20;
+  inset-inline: 12px auto;
+  width: calc(100% - 24px);
+  max-height: 210px;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+
+.suggestion {
+  padding: 9px 13px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--rule);
+}
+
+.suggestion:last-child { border-bottom: 0; }
+.suggestion:hover { background: #f0fdf4; color: var(--brand-dark); }
+
+/* ───────────── table ───────────── */
+
+.table thead th {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: #fafbfc;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+
+.badge-status {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.badge-issued  { background: #e8f7ec; color: var(--brand-dark); }
+.badge-printed { background: #eef2ff; color: #4053b8; }
+
+.empty-state {
+  display: none;
+  text-align: center;
+  padding: 46px 16px;
+  color: var(--ink-2);
+}
+
+.empty-state i { font-size: 38px; display: block; margin-bottom: 10px; opacity: 0.5; }
+
+/* ───────────── toasts ───────────── */
+
+.toast-container {
+  position: fixed;
+  bottom: 18px;
+  inset-inline-start: 18px;
+  z-index: 1800;
+}
+
+/* ───────────── animation ───────────── */
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(9px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in { animation: slideUp 0.28s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, .fade-in { animation: none !important; transition: none !important; }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   Thermal label printing.
+
+   The label area is hidden on screen and is the ONLY thing that
+   prints: everything else is removed from the print flow so the
+   label lands alone on an 80mm roll instead of on page 3 of the
+   whole dashboard.
+   ───────────────────────────────────────────────────────────── */
+
+#thermalPrintArea {
+  display: none;
+  width: 80mm;
+  padding: 6mm 4mm;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.print-header {
+  text-align: center;
+  border-bottom: 1px dashed #999;
+  padding-bottom: 5px;
+  margin-bottom: 7px;
+}
+
+.print-header h3 { font-size: 14px; margin: 0; }
+.print-row { padding-block: 4px; border-bottom: 1px dotted #ddd; }
+
+@media print {
+  body { background: #fff; }
+
+  #loadingScreen,
+  #loginOverlay,
+  #mainApp,
+  #toastContainer { display: none !important; }
+
+  #thermalPrintArea { display: block !important; }
+
+  @page { size: 80mm auto; margin: 0; }
+}
